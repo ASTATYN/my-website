@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>HOME</title>
+    <link rel="stylesheet" href="stylehome.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body> 
+
+<header>
+      <h1>HOME</h1>
+      <div class="menu-icon" onclick="toggleMenu()">
+           ☰
+         </div>
+        <nav id="nav-menu">
+        <a href=file:///C:/Users/User/Desktop/mywebsite/index.html#>Back</a>
+        <a href=C:\Users\User\Desktop\mywebsite\indexabout.html>About</a>
+        <a href=C:\Users\User\Desktop\mywebsite\indexcontact.html>Contact</a>
+      </nav>
+</header>
+
+<section class="hero">
+    <h2>WHAT IS HERE?</h2>
+    <p>WAIT!!!<br> What else did you expected to find here.<br> Home does not offer you the great things other institutions does but it is the BEST among them all.</p>
+</section>
+
+<section class="about">
+    <h2>SO.......</h2>
+    <p>As I said, JUST CHILL AND ENJOY.</p>
+</section>
+
+<h2 style="color: aqua;">🎮 Guess The Number</h2>
+
+<p>Guess a number between 1 and 10</p>
+
+<input type="number" id="guess">
+
+<button onclick="checkGuess()">Guess</button>
+<button onclick="restartGame()">Restart</button>
+
+<p id="result"></p>
+
+<div class="slider">
+
+<button onclick="prevImage()">❮</button>
+
+<img id="slider-image" src="image1.jfif">
+
+<button onclick="nextImage()">❯</button>
+
+</div>
+
+<div id="dots"></div>
+<script>
+
+let images = [
+"image1.jfif",
+"image2.png",
+"image3.jfif",
+"image4.jfif",
+"image5.JPG"
+];
+
+let currentIndex = 0;
+
+function nextImage(){
+
+let img = document.getElementById("slider-image");
+
+img.style.opacity = 0;
+
+setTimeout(()=>{
+currentIndex++;
+
+if(currentIndex >= images.length){
+currentIndex = 0;
+}
+
+img.src = images[currentIndex];
+img.style.opacity = 1;
+
+updateDots();
+
+},500);
+}
+
+function prevImage(){
+
+let img = document.getElementById("slider-image");
+
+img.style.opacity = 0;
+
+setTimeout(()=>{
+currentIndex--;
+
+if(currentIndex < 0){
+currentIndex = images.length - 1;
+}
+
+img.src = images[currentIndex];
+img.style.opacity = 1;
+
+updateDots();
+
+},500);
+}
+
+let autoSlide = setInterval(nextImage,5000);
+
+let slider = document.querySelector(".slider");
+
+slider.addEventListener("mouseover", ()=>{
+clearInterval(autoSlide);
+});
+
+slider.addEventListener("mouseout", ()=>{
+autoSlide = setInterval(nextImage,5000);
+});
+
+let dotsContainer = document.getElementById("dots");
+
+images.forEach((_, index)=>{
+let dot = document.createElement("span");
+dot.classList.add("dot");
+
+dot.onclick = ()=>{
+currentIndex = index;
+document.getElementById("slider-image").src =
+images[currentIndex];
+updateDots();
+};
+
+dotsContainer.appendChild(dot);
+});
+
+function updateDots(){
+
+let dots = document.querySelectorAll(".dot");
+
+dots.forEach(dot => dot.classList.remove("active-dot"));
+
+dots[currentIndex].classList.add("active-dot");
+}
+
+</script>
+
+<script>
+
+// computer chooses a random number
+let secretNumber = Math.floor(Math.random() * 10) + 1;
+
+function checkGuess(){
+
+let userGuess = document.getElementById("guess").value;
+let result = document.getElementById("result");
+
+if(userGuess == secretNumber){
+    result.innerHTML = "✅ Correct! You guessed it!";
+}
+else if(userGuess > secretNumber){
+    result.innerHTML = "⬇️ Too high! Try again.";
+}
+else{
+    result.innerHTML = "⬆️ Too low! Try again.";
+}
+
+}
+function restartGame(){
+secretNumber = Math.floor(Math.random() * 10) + 1;
+document.getElementById("result").innerHTML = "Game restarted!";
+}
+
+function toggleMenu(){
+document.getElementById("nav-menu")
+.classList.toggle("show");
+}
+
+
+</script>
+
+<footer>
+    <p>© 2026 My Website</p>
+</footer>
+
+</body>
+
+</html>

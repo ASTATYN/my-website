@@ -1,0 +1,141 @@
+body{
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin:0;
+    box-sizing: border-box;
+}
+
+@media (max-width:768px){
+
+.cards{
+flex-direction:column;
+align-items:center;
+}
+
+}
+.dark{
+background-color:#111;
+color:white;
+}
+
+button{
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-image: url("dice.jfif");
+    background-position:center;
+    position:fixed;
+    width:98%;
+    top:0;
+    height: 1%;
+}
+
+p{
+    font-size: large;
+    color:aqua;
+}
+
+nav a{
+    margin-left:15px;
+    color:aqua;
+    text-decoration: dotted;
+    
+} 
+
+nav a:hover{
+    color:brown;
+}
+ 
+/* hamburger icon */
+.menu-icon{
+font-size:28px;
+cursor:pointer;
+display:none;
+}
+
+@media (max-width:768px){
+
+.menu-icon{
+display:block;
+color: aqua;
+}
+
+#nav-menu{
+display:none;
+flex-direction:column;
+background:black;
+position:absolute;
+top:60px;
+right:0;
+width:200px;
+padding:20px;
+}
+
+#nav-menu a{
+margin:10px 0;
+}
+
+.show{
+display:flex !important;
+}
+
+}
+
+.cards{
+    display: flex;
+    padding:60px;
+    justify-content:center;
+    gap:50px;
+    
+}
+
+.card{
+    background-image: url(window.jfif);
+    background-position: center;
+    border-radius: 10px;
+    width:200px;
+    padding:50px;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px)
+}
+
+.hero{
+    text-align:right; 
+    padding: 80px;
+    background-color: navy;
+}
+
+.about{
+    text-align: center;
+    text-justify: auto;
+    background-color:navy;
+    font-size: large;
+    padding: 45px;
+}
+
+.end{
+    text-align: left;
+    background-color:cornflowerblue;
+    font-weight: 100;
+    padding: 45px;
+}
+
+footer{
+    text-align: right;
+    background-color: midnightblue;
+    padding: 10px;
+}
